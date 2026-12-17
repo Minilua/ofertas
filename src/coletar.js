@@ -72,6 +72,22 @@ async function emLotes(lista, tamanho, fn) {
   return saida;
 }
 
+// Fim da promoção, quando o Mercado Livre informa (oferta relâmpago, oferta do dia...).
+// Só usamos uma data que vem do próprio ML: sem data, sem contagem regressiva.
+// Formato esperado de /items/{id}/prices: prices[].amount + prices[].conditions.end_time.
+// CONFERIR com a API real quando o app for aprovado.
+async function fimDaPromocao(o) {
+  if (!o.itemId) return null;
+  const r = await get(`/items/${o.itemId}/prices`).catch(() => null);
+  const agora = Date.now();
+  const promo = (r?.prices || [])
+    .filter((p) => p.type === 'promotion' && Math.abs(p.amount - o.preco) < 0.01 && p.conditions?.end_time)
+    .map((p) => p.conditions.end_time)
+    .filter((t) => Date.parse(t) > agora)
+    .sort()[0];
+  return promo || null;
+}
+
 const pontuar = (o) => o.desconto + (o.freteGratis ? 5 : 0) + Math.max(0, 21 - (o.posicao || 21)) * 0.5;
 
 const ARQ_HIST = path.join(DADOS, 'historico.json');
@@ -105,6 +121,10 @@ for (const o of candidatas) {
   if ((porCategoria[o.categoria] = (porCategoria[o.categoria] || 0) + 1) > c.maximoPorCategoria) continue;
   escolhidas.push(o);
 }
+await emLotes(escolhidas, 4, async (o) => {
+  const fim = await fimDaPromocao(o);
+  if (fim) o.terminaEm = fim;
+});
 escolhidas.forEach((o, i) => (o.numero = i + 1));
 
 console.log(resumo.join('\n'));

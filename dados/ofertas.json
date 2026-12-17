@@ -1,6 +1,6 @@
 {
   "data": "2026-12-17",
-  "geradoEm": "2026-12-17T16:36:58.266Z",
+  "geradoEm": "2026-12-17T16:42:49.145Z",
   "exemplo": true,
   "ofertas": [
     {
@@ -25,7 +25,8 @@
       "freteGratis": true,
       "categoria": "Eletrodomésticos",
       "desconto": 38,
-      "numero": 2
+      "numero": 2,
+      "terminaEm": "2026-12-17T18:42:49.117Z"
     },
     {
       "id": "EXEMPLO3",
@@ -61,7 +62,8 @@
       "freteGratis": true,
       "categoria": "Beleza e Cuidado Pessoal",
       "desconto": 35,
-      "numero": 5
+      "numero": 5,
+      "terminaEm": "2026-12-19T16:42:49.118Z"
     },
     {
       "id": "EXEMPLO6",
@@ -73,7 +75,8 @@
       "freteGratis": false,
       "categoria": "Informática",
       "desconto": 40,
-      "numero": 6
+      "numero": 6,
+      "terminaEm": "2026-12-17T16:43:09.118Z"
     },
     {
       "id": "EXEMPLO7",

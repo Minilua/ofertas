@@ -1,6 +1,6 @@
 // Gera as artes das ofertas: feed (1080x1350) e story (1080x1920).
 import sharp from 'sharp';
-import { escapar, reais } from './comum.js';
+import { escapar, reais, fimBR } from './comum.js';
 
 const FONTE = "font-family=\"Arial, Helvetica, 'DejaVu Sans', sans-serif\"";
 
@@ -75,6 +75,12 @@ export async function gerarArte(oferta, foto, marca, formato) {
     <text x="${L / 2}" y="${A - (story ? 110 : 42)}" text-anchor="middle" ${FONTE} font-size="38" font-weight="700" fill="${marca.corDestaque}">${escapar(rodape)}</text>
   </svg>`;
 
+  const prazo = oferta.terminaEm ? `TERMINA ${fimBR(oferta.terminaEm).toUpperCase()}` : '';
+  const faixa = prazo && `<svg xmlns="http://www.w3.org/2000/svg" width="${prazo.length * 23 + 60}" height="70">
+    <rect width="100%" height="70" rx="35" fill="#e4002b"/>
+    <text x="50%" y="47" text-anchor="middle" ${FONTE} font-size="34" font-weight="800" fill="#fff">${escapar(prazo)}</text>
+  </svg>`;
+
   const selo = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240">
     <circle cx="120" cy="120" r="112" fill="#e4002b"/>
     <text x="120" y="135" text-anchor="middle" ${FONTE} font-size="76" font-weight="800" fill="#fff">-${oferta.desconto}%</text>
@@ -86,6 +92,7 @@ export async function gerarArte(oferta, foto, marca, formato) {
     .composite([
       { input: img, left: Math.round((L - fotoMax) / 2), top: topoCartao + 40 },
       { input: Buffer.from(selo), left: L - 300, top: topoCartao + 20 },
+      ...(faixa ? [{ input: Buffer.from(faixa), left: 70, top: topoCartao + 24 }] : []),
     ])
     .jpeg({ quality: 90 })
     .toBuffer();

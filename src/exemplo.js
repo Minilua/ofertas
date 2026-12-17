@@ -27,5 +27,11 @@ const ofertas = base.map(([titulo, categoria, preco, precoAntigo, freteGratis, c
   numero: i + 1,
 }));
 
+// Prazos de exemplo para ver a contagem regressiva: acaba em 2h, em 2 dias, e em 20 segundos.
+const daqui = (ms) => new Date(Date.now() + ms).toISOString();
+ofertas[1].terminaEm = daqui(2 * 3600e3);
+ofertas[4].terminaEm = daqui(2 * 86400e3);
+ofertas[5].terminaEm = daqui(20e3);
+
 gravarJson(path.join(DADOS, 'ofertas.json'), { data: hoje(), geradoEm: new Date().toISOString(), exemplo: true, ofertas });
 console.log(`${ofertas.length} ofertas de EXEMPLO gravadas em dados/ofertas.json`);

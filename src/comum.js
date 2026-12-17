@@ -53,3 +53,10 @@ export function linkAfiliado(oferta, cfg, linksManuais = {}) {
   if (matt_tool) url.searchParams.set('matt_tool', matt_tool);
   return url.toString();
 }
+
+// "19/12 às 23h59" (horário de Brasília) para o fim de uma promoção.
+export function fimBR(iso) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false })
+    .formatToParts(new Date(iso)).map((x) => [x.type, x.value]));
+  return `${p.day}/${p.month} às ${p.hour}h${p.minute}`;
+}

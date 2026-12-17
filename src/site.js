@@ -2,7 +2,7 @@
 // Todos os links são relativos, então a pasta publico/ funciona em qualquer hospedagem.
 import fs from 'node:fs';
 import path from 'node:path';
-import { RAIZ, PUBLICO, escapar, reais } from './comum.js';
+import { RAIZ, PUBLICO, escapar, reais, fimBR } from './comum.js';
 
 const ANO = new Date().getFullYear();
 
@@ -79,6 +79,14 @@ a{color:inherit}img{max-width:100%}
 .selo .ic.v{background:#E3F6EC;color:var(--verde)}
 .selo b{display:block;font-size:14.5px}.selo span{font-size:13px;color:var(--suave)}
 .btn .cad{display:block;font-size:11.5px;font-weight:600;opacity:.75;margin-top:2px}
+/* contagem regressiva: só para promoções com data de fim informada pelo Mercado Livre */
+.relogio{display:flex;align-items:center;gap:6px;background:#FFE8EC;color:var(--vermelho);font-weight:800;font-size:13.5px;border-radius:10px;padding:6px 10px;margin:2px 0 6px}
+.relogio b{font-variant-numeric:tabular-nums;font-size:15px}
+.card.urgente .relogio{background:var(--vermelho);color:#fff}
+.card.encerrada{opacity:.55}.card.encerrada .relogio{background:#EEE;color:var(--suave)}
+.card.encerrada .btn{background:#E6E6EE;color:var(--suave);pointer-events:none}
+.card.encerrada .cad{display:none}
+.tag-relampago{position:absolute;top:44px;right:12px;background:var(--azul-esc);color:var(--amarelo);font-weight:800;font-size:11.5px;border-radius:8px;padding:3px 8px;letter-spacing:.03em}
 /* textos */
 .texto{background:#fff;border-radius:16px;padding:28px;max-width:820px;margin:28px auto}
 .texto h1{margin-top:0;font-size:30px}.texto h2{font-size:20px;margin-top:28px}
@@ -143,11 +151,12 @@ export function gerarSite({ ofertas, dataBR, exemplo, cfg }) {
   const economia = ofertas.reduce((s, o) => s + (o.precoAntigo - o.preco), 0);
 
   const cards = ofertas.map((o) => `
-    <article class="card" id="oferta-${o.numero}" data-num="${o.numero}" data-cat="${escapar(o.categoria)}" data-preco="${o.preco}" data-desc="${o.desconto}" data-busca="${escapar((o.titulo + ' ' + o.categoria).toLowerCase())}">
-      <span class="num">#${o.numero}</span><span class="off">-${o.desconto}%</span>
+    <article class="card" id="oferta-${o.numero}" data-num="${o.numero}" data-cat="${escapar(o.categoria)}" data-preco="${o.preco}" data-desc="${o.desconto}" data-busca="${escapar((o.titulo + ' ' + o.categoria).toLowerCase())}"${o.terminaEm ? ` data-fim="${escapar(o.terminaEm)}"` : ''}>
+      <span class="num">#${o.numero}</span><span class="off">-${o.desconto}%</span>${o.terminaEm ? '<span class="tag-relampago">⚡ TEMPO LIMITADO</span>' : ''}
       <div class="foto"><img src="img/${escapar(o.id)}.jpg" alt="${escapar(o.titulo)}" loading="lazy" width="400" height="400"></div>
       <div class="info">
         <span class="cat">${escapar(o.categoria)}</span>
+        ${o.terminaEm ? `<div class="relogio">⏰ <span class="rot">Termina ${fimBR(o.terminaEm)}</span> <b></b></div>` : ''}
         <h3 class="tit">${escapar(o.titulo)}</h3>
         <span class="de">${reais(o.precoAntigo)}</span>
         <span class="por">${reais(o.preco)}</span>
@@ -227,7 +236,7 @@ export function gerarSite({ ofertas, dataBR, exemplo, cfg }) {
     vazio.style.display = vis ? 'none' : 'block';
     const f = { num: (a, b) => a.dataset.num - b.dataset.num, desc: (a, b) => b.dataset.desc - a.dataset.desc,
       menor: (a, b) => a.dataset.preco - b.dataset.preco, maior: (a, b) => b.dataset.preco - a.dataset.preco }[ordem.value];
-    cards.slice().sort(f).forEach((c) => grade.appendChild(c));
+    cards.slice().sort((a, b) => a.classList.contains('encerrada') - b.classList.contains('encerrada') || f(a, b)).forEach((c) => grade.appendChild(c));
   }
   busca.addEventListener('input', aplicar); ordem.addEventListener('change', aplicar);
   document.getElementById('chips').addEventListener('click', (e) => {
@@ -235,6 +244,31 @@ export function gerarSite({ ofertas, dataBR, exemplo, cfg }) {
     document.querySelectorAll('.chip').forEach((x) => x.classList.toggle('ativo', x === b));
     cat = b.dataset.cat; aplicar();
   });
+  // Contagem regressiva: usa a data de fim vinda do Mercado Livre. Ao zerar, a oferta aparece como encerrada.
+  const comFim = cards.filter((c) => c.dataset.fim);
+  const dois = (n) => String(n).padStart(2, '0');
+  function relogio() {
+    const agora = Date.now();
+    for (const c of comFim) {
+      const falta = Date.parse(c.dataset.fim) - agora, rot = c.querySelector('.rot'), b = c.querySelector('.relogio b');
+      if (falta <= 0) {
+        if (!c.classList.contains('encerrada')) {
+          c.classList.add('encerrada'); c.classList.remove('urgente');
+          rot.textContent = 'Promoção encerrada'; b.textContent = '';
+          c.querySelector('.btn').firstChild.textContent = 'Oferta encerrada';
+          const t = c.querySelector('.tag-relampago'); if (t) t.remove();
+          grade.appendChild(c);
+        }
+        continue;
+      }
+      const s = Math.floor(falta / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+      if (d >= 1) continue; // mais de um dia: fica só a data ("Termina 19/12 às 23h59")
+      rot.textContent = 'Termina em';
+      b.textContent = dois(h) + ':' + dois(m) + ':' + dois(s % 60);
+      c.classList.toggle('urgente', falta < 3 * 3600 * 1000);
+    }
+  }
+  if (comFim.length) { relogio(); setInterval(relogio, 1000); }
   // Link direto para uma oferta: site.com/#oferta-3 destaca o card.
   const alvo = location.hash.match(/^#oferta-(\\d+)$/);
   if (alvo) { const c = document.getElementById('oferta-' + alvo[1]); if (c) { c.classList.add('destaque'); c.scrollIntoView({ block: 'center' }); } }
