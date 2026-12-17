@@ -5,6 +5,7 @@ import path from 'node:path';
 import { DADOS, PUBLICO, config, lerJson, escapar, reais, linkAfiliado } from './comum.js';
 import { fotoDoProduto, gerarArte } from './arte.js';
 import { legendas } from './legendas.js';
+import { gerarSite } from './site.js';
 
 const cfg = config();
 const marca = cfg.marca;
@@ -66,17 +67,7 @@ const cards = ofertas.map((o) => `
     </div>
   </article>`).join('');
 
-fs.writeFileSync(path.join(PUBLICO, 'index.html'), `<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${escapar(marca.nome)}: ofertas de ${dataBR}</title>
-<meta name="description" content="As melhores ofertas do dia no Mercado Livre, escolhidas a dedo.">
-<style>${css}</style></head><body>
-<header><h1>${escapar(marca.nome)}</h1><p>Ofertas de ${dataBR} · viu no Instagram? Procure o número da oferta.</p></header>
-<main>${aviso}<div class="grade">${cards}</div></main>
-<footer>Participamos do Programa de Afiliados do Mercado Livre: ao comprar por estes links você paga o mesmo preço e nós recebemos uma comissão.
-Preços e estoque são do Mercado Livre na hora da atualização e podem mudar a qualquer momento. A compra, a entrega e o atendimento são feitos pelo Mercado Livre e pelo vendedor.</footer>
-</body></html>
-`);
+gerarSite({ ofertas, dataBR, exemplo, cfg });
 
 const posts = ofertas.map((o) => {
   const campo = (rede, rotulo) => `
@@ -120,7 +111,6 @@ document.querySelectorAll('.copiar').forEach((b) => b.addEventListener('click', 
 </script></body></html>
 `);
 
-fs.writeFileSync(path.join(PUBLICO, 'robots.txt'), 'User-agent: *\nDisallow: /posts/\n');
 // Domínio próprio no GitHub Pages (ex.: ofertas.seusite.com.br). Vazio = endereço do GitHub.
 if (marca.dominioProprio) fs.writeFileSync(path.join(PUBLICO, 'CNAME'), marca.dominioProprio.trim() + '\n');
 console.log(`\nSite gerado em publico/ (${ofertas.length} ofertas). Posts prontos em publico/posts/`);

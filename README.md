@@ -85,3 +85,19 @@ O site fica de graça no GitHub Pages, e o GitHub Actions roda a coleta **todo d
 
 ## Pendências
 - [ ] Testar a coleta com o app e o token reais. Os nomes de campos da API foram escritos com base no formato conhecido e ainda não foram conferidos com uma resposta de verdade.
+
+## Hospedagem própria (domínio seu)
+O site é só arquivos prontos, sem banco de dados e sem PHP. Serve qualquer hospedagem (Hostinger, HostGator, Locaweb, etc.).
+
+1. No `config.json`, troque `marca.siteUrl` pelo endereço novo, com `/` no final (ex.: `https://achadinhosdodia.com.br/`). Ele é usado no sitemap e na prévia do link nas redes.
+2. Rode `npm run diario` (ou `npm run gerar`) para montar a pasta `publico/`.
+3. Envie **o conteúdo** da pasta `publico/` para a pasta pública da hospedagem (geralmente `public_html`), pelo gerenciador de arquivos ou por FTP.
+4. Ative o HTTPS (SSL grátis) no painel da hospedagem.
+
+Páginas geradas: `index.html` (ofertas do dia, busca e filtros), `sobre.html`, `privacidade.html`, `404.html`, `sitemap.xml`, `robots.txt` e `posts/` (uso interno, fora do Google).
+
+**Cores do site** (iguais à logo, cada uma com um papel):
+- Azul-marinho: confiança e segurança (topo, rodapé, selos).
+- Amarelo: atenção e otimismo (botão de compra, destaques).
+- Vermelho: urgência, só no selo de desconto.
+- Verde: economia e garantia (frete grátis, "você economiza").
