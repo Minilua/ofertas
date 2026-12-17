@@ -38,7 +38,6 @@ fs.writeFileSync(path.join(PUBLICO, 'index.html'), `<!DOCTYPE html>
   a.botao{display:block;margin:12px 0;padding:14px;border-radius:14px;text-decoration:none;font-weight:700;
     background:#fff;color:${marca.corDestaque}}
   a.botao.amarelo{background:${marca.corPrincipal}}
-  small{display:block;margin-top:28px;opacity:.6;font-size:12px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -49,7 +48,6 @@ fs.writeFileSync(path.join(PUBLICO, 'index.html'), `<!DOCTYPE html>
   <p>Estamos preparando uma seleção diária de produtos do Mercado Livre com desconto de verdade. Siga a gente para não perder nenhuma oferta!</p>
   <a class="botao amarelo" href="https://www.instagram.com/${escapar(insta)}/" rel="noopener">Instagram @${escapar(insta)}</a>
   ${facebook ? `<a class="botao" href="${escapar(facebook)}" rel="noopener">Página no Facebook</a>` : ''}
-  <small>Participamos do Programa de Afiliados do Mercado Livre: podemos receber comissão pelas compras feitas a partir dos nossos links, sem custo extra para você.</small>
 </main>
 </body>
 </html>
