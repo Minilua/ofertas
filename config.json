@@ -2,14 +2,14 @@
   "marca": {
     "nome": "Achadinhos do Dia",
     "instagram": "@seuperfil",
-    "siteUrl": "https://seusite.com.br",
+    "siteUrl": "https://minilua.github.io/ofertas/",
     "dominioProprio": "",
     "corPrincipal": "#FFE600",
     "corDestaque": "#2D3277"
   },
   "afiliado": {
-    "matt_tool": "",
-    "matt_word": "",
+    "matt_tool": "47902177",
+    "matt_word": "ewertonhister",
     "observacao": "Preencha com os valores do seu link de afiliado (Central de Afiliados > Gerador de links). Ofertas com link manual em dados/links-manuais.json usam o link manual."
   },
   "coleta": {
