@@ -77,6 +77,22 @@ const icone = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024
   ${lupa(470, 470, 210)}
 </svg>`;
 
+// Capa do Facebook (1640x624). O conteúdo fica no centro, que aparece no celular e no computador.
+const capa = `<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="624" viewBox="0 0 1640 624">${defs}
+  <rect width="1640" height="624" fill="url(#fundo)"/>
+  <radialGradient id="brilhoCapa" gradientUnits="userSpaceOnUse" cx="470" cy="260" r="900"><stop offset="0" stop-color="#4A4FD0" stop-opacity="0.5"/><stop offset="1" stop-color="#4A4FD0" stop-opacity="0"/></radialGradient>
+  <rect width="1640" height="624" fill="url(#brilhoCapa)"/>
+  ${estrela(1450, 110, 26)}
+  ${estrela(1420, 520, 16, '#FFFFFF')}
+  ${estrela(230, 480, 18)}
+  ${lupa(470, 285, 135)}
+  <text x="715" y="272" ${FONTE} font-size="80" font-weight="900" letter-spacing="2" fill="#FFFFFF">ACHADINHOS</text>
+  <rect x="715" y="296" width="266" height="78" rx="39" fill="url(#ouro)"/>
+  <text x="848" y="353" text-anchor="middle" ${FONTE} font-size="52" font-weight="900" letter-spacing="5" fill="#1D2066">DO DIA</text>
+  <text x="717" y="432" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#FFFFFF" fill-opacity="0.9">As melhores ofertas do dia, escolhidas a dedo.</text>
+</svg>`;
+await sharp(Buffer.from(capa)).png().toFile(path.join(pasta, 'capa-facebook.png'));
+
 await sharp(Buffer.from(logo)).png().toFile(path.join(pasta, 'logo.png'));
 await sharp(Buffer.from(logo)).resize(512, 512).png().toFile(path.join(pasta, 'logo-512.png'));
 await sharp(Buffer.from(icone)).png().toFile(path.join(pasta, 'icone-perfil.png'));
