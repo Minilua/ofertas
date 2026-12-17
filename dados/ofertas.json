@@ -1,0 +1,103 @@
+{
+  "data": "2026-12-17",
+  "geradoEm": "2026-12-17T15:16:40.884Z",
+  "exemplo": true,
+  "ofertas": [
+    {
+      "id": "EXEMPLO1",
+      "titulo": "Fone de Ouvido Bluetooth sem Fio com Cancelamento de Ruído",
+      "imagem": "exemplo:#5b8def",
+      "link": "https://www.mercadolivre.com.br/",
+      "preco": 129.9,
+      "precoAntigo": 249.9,
+      "freteGratis": true,
+      "categoria": "Eletrônicos, Áudio e Vídeo",
+      "desconto": 48,
+      "numero": 1
+    },
+    {
+      "id": "EXEMPLO2",
+      "titulo": "Air Fryer 4 Litros Antiaderente 1500W",
+      "imagem": "exemplo:#ef8d5b",
+      "link": "https://www.mercadolivre.com.br/",
+      "preco": 279.9,
+      "precoAntigo": 449.9,
+      "freteGratis": true,
+      "categoria": "Eletrodomésticos",
+      "desconto": 38,
+      "numero": 2
+    },
+    {
+      "id": "EXEMPLO3",
+      "titulo": "Smartphone 128GB 6GB RAM Tela 6.6 Câmera Tripla",
+      "imagem": "exemplo:#3ab07a",
+      "link": "https://www.mercadolivre.com.br/",
+      "preco": 999,
+      "precoAntigo": 1499,
+      "freteGratis": true,
+      "categoria": "Celulares",
+      "desconto": 33,
+      "numero": 3
+    },
+    {
+      "id": "EXEMPLO4",
+      "titulo": "Kit 3 Halteres Emborrachados Ajustáveis",
+      "imagem": "exemplo:#a66bd6",
+      "link": "https://www.mercadolivre.com.br/",
+      "preco": 89.9,
+      "precoAntigo": 139.9,
+      "freteGratis": false,
+      "categoria": "Esportes e Fitness",
+      "desconto": 36,
+      "numero": 4
+    },
+    {
+      "id": "EXEMPLO5",
+      "titulo": "Secador de Cabelo Profissional 2100W Íons",
+      "imagem": "exemplo:#d65b8a",
+      "link": "https://www.mercadolivre.com.br/",
+      "preco": 149.9,
+      "precoAntigo": 229.9,
+      "freteGratis": true,
+      "categoria": "Beleza e Cuidado Pessoal",
+      "desconto": 35,
+      "numero": 5
+    },
+    {
+      "id": "EXEMPLO6",
+      "titulo": "Mouse Gamer RGB 7200 DPI 7 Botões",
+      "imagem": "exemplo:#4a4a6a",
+      "link": "https://www.mercadolivre.com.br/",
+      "preco": 59.9,
+      "precoAntigo": 99.9,
+      "freteGratis": false,
+      "categoria": "Informática",
+      "desconto": 40,
+      "numero": 6
+    },
+    {
+      "id": "EXEMPLO7",
+      "titulo": "Jogo de Panelas 5 Peças Cerâmica",
+      "imagem": "exemplo:#c9a227",
+      "link": "https://www.mercadolivre.com.br/",
+      "preco": 199.9,
+      "precoAntigo": 329.9,
+      "freteGratis": true,
+      "categoria": "Casa e Decoração",
+      "desconto": 39,
+      "numero": 7
+    },
+    {
+      "id": "EXEMPLO8",
+      "titulo": "Blocos de Montar 500 Peças Cidade",
+      "imagem": "exemplo:#2fa3b5",
+      "link": "https://www.mercadolivre.com.br/",
+      "preco": 79.9,
+      "precoAntigo": 119.9,
+      "freteGratis": true,
+      "categoria": "Brinquedos",
+      "desconto": 33,
+      "numero": 8
+    }
+  ]
+}

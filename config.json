@@ -1,0 +1,32 @@
+{
+  "marca": {
+    "nome": "Achadinhos do Dia",
+    "instagram": "@seuperfil",
+    "siteUrl": "https://seusite.com.br",
+    "dominioProprio": "",
+    "corPrincipal": "#FFE600",
+    "corDestaque": "#2D3277"
+  },
+  "afiliado": {
+    "matt_tool": "",
+    "matt_word": "",
+    "observacao": "Preencha com os valores do seu link de afiliado (Central de Afiliados > Gerador de links). Ofertas com link manual em dados/links-manuais.json usam o link manual."
+  },
+  "coleta": {
+    "categorias": {
+      "MLB1051": "Celulares",
+      "MLB1000": "Eletrônicos, Áudio e Vídeo",
+      "MLB1648": "Informática",
+      "MLB5726": "Eletrodomésticos",
+      "MLB1574": "Casa e Decoração",
+      "MLB1276": "Esportes e Fitness",
+      "MLB1246": "Beleza e Cuidado Pessoal",
+      "MLB1132": "Brinquedos"
+    },
+    "produtosPorCategoria": 20,
+    "descontoMinimo": 15,
+    "ofertasPorDia": 12,
+    "maximoPorCategoria": 3,
+    "naoRepetirPorDias": 5
+  }
+}

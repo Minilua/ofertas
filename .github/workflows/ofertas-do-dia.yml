@@ -1,0 +1,75 @@
+# Todo dia às 07:00 (Brasília): coleta as ofertas, gera o site e os posts,
+# e publica no GitHub Pages. Também dá para rodar na mão em Actions > "Ofertas do dia" > Run workflow.
+name: Ofertas do dia
+
+on:
+  schedule:
+    - cron: '0 10 * * *' # 10:00 UTC = 07:00 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write # gravar ofertas.json e historico.json no repositório
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ofertas-do-dia
+  cancel-in-progress: false
+
+jobs:
+  diario:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Coletar ofertas no Mercado Livre
+        env:
+          ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+          ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
+          ML_REFRESH_TOKEN: ${{ secrets.ML_REFRESH_TOKEN }}
+        run: node src/coletar.js
+
+      # O refresh_token do ML só vale uma vez. Se o novo não for guardado,
+      # a coleta de amanhã falha. Por isso este passo roda mesmo se a coleta falhar.
+      - name: Guardar o novo token do Mercado Livre
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT_SEGREDOS }}
+        run: |
+          if [ -f dados/token.json ]; then
+            node -e "process.stdout.write(require('./dados/token.json').refresh_token)" \
+              | gh secret set ML_REFRESH_TOKEN --repo "${{ github.repository }}"
+            echo "Token renovado e guardado."
+          else
+            echo "Nenhum token novo para guardar."
+          fi
+
+      - name: Gerar site e posts
+        run: node src/gerar.js
+
+      - name: Salvar ofertas e histórico no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/ofertas.json dados/historico.json
+          git diff --cached --quiet || git commit -m "Ofertas de $(TZ=America/Sao_Paulo date +%d/%m/%Y)"
+          git push
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: publico
+
+      - id: publicar
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,22 @@
+{
+  "name": "ofertas-ml",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Coleta as melhores ofertas do dia no Mercado Livre e gera o site e os posts prontos para Instagram, Facebook, WhatsApp e Telegram.",
+  "type": "module",
+  "scripts": {
+    "autorizar": "node src/autorizar.js",
+    "enviar-segredos": "node src/enviar-segredos.js",
+    "coletar": "node src/coletar.js",
+    "gerar": "node src/gerar.js",
+    "diario": "node src/coletar.js && node src/gerar.js",
+    "exemplo": "node src/exemplo.js && node src/gerar.js",
+    "ver": "node src/servir.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "sharp": "^0.34.0"
+  }
+}

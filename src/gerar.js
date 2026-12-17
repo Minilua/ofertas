@@ -1,0 +1,126 @@
+// Gera a pasta publico/: o site de ofertas (index.html) e a página de posts
+// prontos (posts/), com as artes e as legendas para copiar.
+import fs from 'node:fs';
+import path from 'node:path';
+import { DADOS, PUBLICO, config, lerJson, escapar, reais, linkAfiliado } from './comum.js';
+import { fotoDoProduto, gerarArte } from './arte.js';
+import { legendas } from './legendas.js';
+
+const cfg = config();
+const marca = cfg.marca;
+const { data, ofertas, exemplo } = lerJson(path.join(DADOS, 'ofertas.json'));
+const linksManuais = lerJson(path.join(DADOS, 'links-manuais.json'), {});
+
+fs.rmSync(PUBLICO, { recursive: true, force: true });
+for (const p of ['img', 'posts/artes']) fs.mkdirSync(path.join(PUBLICO, p), { recursive: true });
+
+const dataBR = data.split('-').reverse().join('/');
+if (!cfg.afiliado.matt_tool && !cfg.afiliado.matt_word) {
+  console.warn('AVISO: config.json sem dados de afiliado. Os links vão sem comissão.');
+}
+
+for (const o of ofertas) {
+  o.linkAfiliado = linkAfiliado(o, cfg, linksManuais);
+  const foto = await fotoDoProduto(o);
+  fs.writeFileSync(path.join(PUBLICO, 'img', `${o.id}.jpg`), foto);
+  for (const formato of ['feed', 'story']) {
+    fs.writeFileSync(path.join(PUBLICO, 'posts/artes', `oferta-${o.numero}-${formato}.jpg`), await gerarArte(o, foto, marca, formato));
+  }
+  o.legendas = legendas(o, o.linkAfiliado, marca);
+  console.log(`  #${o.numero} ${o.titulo.slice(0, 50)}`);
+}
+
+const css = `
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f3f3f3;color:#222}
+header{background:${marca.corPrincipal};padding:20px 16px;text-align:center}
+header h1{margin:0;color:${marca.corDestaque};font-size:28px}header p{margin:6px 0 0;color:${marca.corDestaque}}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,0,0,.08);position:relative}
+.card img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;padding:12px}
+.num{position:absolute;top:10px;left:10px;background:${marca.corDestaque};color:#fff;font-weight:700;border-radius:8px;padding:4px 10px}
+.off{position:absolute;top:10px;right:10px;background:#e4002b;color:#fff;font-weight:700;border-radius:8px;padding:4px 10px}
+.info{padding:12px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cat{font-size:12px;color:#888;text-transform:uppercase;letter-spacing:.04em}
+.tit{font-size:15px;line-height:1.3;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.de{color:#888;text-decoration:line-through;font-size:14px}.por{font-size:26px;font-weight:800;color:${marca.corDestaque}}
+.frete{color:#00a650;font-weight:600;font-size:14px}
+.btn{margin-top:auto;display:block;text-align:center;background:#3483fa;color:#fff;text-decoration:none;padding:12px;border-radius:8px;font-weight:700;border:0;cursor:pointer;font-size:15px}
+.btn:hover{background:#2968c8}
+footer{text-align:center;color:#777;font-size:13px;padding:24px 16px 40px;max-width:800px;margin:0 auto}
+.aviso{background:#fff3cd;color:#664d03;padding:10px 14px;border-radius:8px;margin-bottom:16px}`;
+
+const aviso = exemplo ? '<p class="aviso">Dados de EXEMPLO, só para ver o visual. Rode <b>npm run diario</b> para ofertas reais.</p>' : '';
+
+const cards = ofertas.map((o) => `
+  <article class="card" id="oferta-${o.numero}">
+    <span class="num">#${o.numero}</span><span class="off">-${o.desconto}%</span>
+    <img src="img/${escapar(o.id)}.jpg" alt="${escapar(o.titulo)}" loading="lazy">
+    <div class="info">
+      <span class="cat">${escapar(o.categoria)}</span>
+      <h2 class="tit">${escapar(o.titulo)}</h2>
+      <span class="de">${reais(o.precoAntigo)}</span>
+      <span class="por">${reais(o.preco)}</span>
+      ${o.freteGratis ? '<span class="frete">Frete grátis</span>' : ''}
+      <a class="btn" href="${escapar(o.linkAfiliado)}" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+    </div>
+  </article>`).join('');
+
+fs.writeFileSync(path.join(PUBLICO, 'index.html'), `<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escapar(marca.nome)}: ofertas de ${dataBR}</title>
+<meta name="description" content="As melhores ofertas do dia no Mercado Livre, escolhidas a dedo.">
+<style>${css}</style></head><body>
+<header><h1>${escapar(marca.nome)}</h1><p>Ofertas de ${dataBR} · viu no Instagram? Procure o número da oferta.</p></header>
+<main>${aviso}<div class="grade">${cards}</div></main>
+<footer>Participamos do Programa de Afiliados do Mercado Livre: ao comprar por estes links você paga o mesmo preço e nós recebemos uma comissão.
+Preços e estoque são do Mercado Livre na hora da atualização e podem mudar a qualquer momento. A compra, a entrega e o atendimento são feitos pelo Mercado Livre e pelo vendedor.</footer>
+</body></html>
+`);
+
+const posts = ofertas.map((o) => {
+  const campo = (rede, rotulo) => `
+      <label>${rotulo}</label>
+      <textarea readonly rows="9">${escapar(o.legendas[rede])}</textarea>
+      <button class="btn copiar">Copiar legenda ${rotulo}</button>`;
+  return `
+  <section class="post">
+    <h2>Oferta #${o.numero} · -${o.desconto}% · ${escapar(o.titulo)}</h2>
+    <div class="cols">
+      <div class="artes">
+        <a href="artes/oferta-${o.numero}-feed.jpg" download><img src="artes/oferta-${o.numero}-feed.jpg" alt="Arte do feed"></a>
+        <a href="artes/oferta-${o.numero}-story.jpg" download><img src="artes/oferta-${o.numero}-story.jpg" alt="Arte do story"></a>
+        <p class="dica">Toque na imagem para baixar. Feed à esquerda, story à direita.</p>
+        <p class="dica">Link de afiliado: <a href="${escapar(o.linkAfiliado)}" target="_blank" rel="noopener">${escapar(o.linkAfiliado)}</a></p>
+      </div>
+      <div class="textos">${campo('instagram', 'Instagram')}${campo('facebook', 'Facebook')}${campo('whatsapp', 'WhatsApp / Telegram')}</div>
+    </div>
+  </section>`;
+}).join('');
+
+fs.writeFileSync(path.join(PUBLICO, 'posts', 'index.html'), `<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Posts prontos · ${dataBR}</title>
+<style>${css}
+.post{background:#fff;border-radius:12px;padding:16px;margin-bottom:20px}.post h2{font-size:17px;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.artes{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}.artes img{height:260px;border-radius:8px;border:1px solid #ddd}
+.dica{font-size:13px;color:#666;margin:4px 0;width:100%;word-break:break-all}
+.textos{display:flex;flex-direction:column;gap:6px}label{font-weight:700;font-size:14px;margin-top:6px}
+textarea{width:100%;font:14px/1.4 system-ui,sans-serif;padding:8px;border:1px solid #ccc;border-radius:8px;resize:vertical}
+.textos .btn{margin-top:0}</style></head><body>
+<header><h1>Posts prontos</h1><p>${ofertas.length} ofertas de ${dataBR} · esta página não aparece no Google</p></header>
+<main>${aviso}${posts}</main>
+<script>
+document.querySelectorAll('.copiar').forEach((b) => b.addEventListener('click', async () => {
+  const t = b.previousElementSibling;
+  try { await navigator.clipboard.writeText(t.value); } catch { t.select(); document.execCommand('copy'); }
+  const antes = b.textContent; b.textContent = 'Copiado!'; setTimeout(() => (b.textContent = antes), 1500);
+}));
+</script></body></html>
+`);
+
+fs.writeFileSync(path.join(PUBLICO, 'robots.txt'), 'User-agent: *\nDisallow: /posts/\n');
+// Domínio próprio no GitHub Pages (ex.: ofertas.seusite.com.br). Vazio = endereço do GitHub.
+if (marca.dominioProprio) fs.writeFileSync(path.join(PUBLICO, 'CNAME'), marca.dominioProprio.trim() + '\n');
+console.log(`\nSite gerado em publico/ (${ofertas.length} ofertas). Posts prontos em publico/posts/`);
