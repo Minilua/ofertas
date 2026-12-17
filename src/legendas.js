@@ -11,7 +11,7 @@ function corpo(o) {
     o.titulo,
     '',
     `❌ De ${reais(o.precoAntigo)}`,
-    `✅ Por ${reais(o.preco)} (${o.desconto}% OFF)`,
+    `✅ Por ${reais(o.preco)}${o.soPix ? ' no Pix' : ''} (${o.desconto}% OFF)`,
     o.freteGratis ? '🚚 Frete grátis' : null,
     o.terminaEm ? `⏰ Promoção termina ${fimBR(o.terminaEm)}` : null,
   ].filter((l) => l !== null);
@@ -38,7 +38,7 @@ export function legendas(o, link, marca) {
       o.titulo,
       '',
       `~De ${reais(o.precoAntigo)}~`,
-      `*Por ${reais(o.preco)}* (${o.desconto}% OFF)`,
+      `*Por ${reais(o.preco)}${o.soPix ? ' no Pix' : ''}* (${o.desconto}% OFF)`,
       o.freteGratis ? '🚚 Frete grátis' : null,
       o.terminaEm ? `⏰ *Termina ${fimBR(o.terminaEm)}*` : null,
       '',

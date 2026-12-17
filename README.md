@@ -101,3 +101,25 @@ Páginas geradas: `index.html` (ofertas do dia, busca e filtros), `sobre.html`, 
 - Amarelo: atenção e otimismo (botão de compra, destaques).
 - Vermelho: urgência, só no selo de desconto.
 - Verde: economia e garantia (frete grátis, "você economiza").
+
+## Plano B: ofertas pelo painel de afiliado (sem a API)
+Se o Mercado Livre não aprovar o app (ou enquanto não aprova), as ofertas podem vir da lista
+"Produtos selecionados para você" da **Central de afiliados**. O painel mostra preço, desconto,
+nota, vendas e a **sua comissão** em cada produto.
+
+**Uma vez só:** rode `npm run favorito` e crie no Chrome um favorito chamado "Ler painel" com o
+conteúdo do arquivo `painel-favorito.txt` como endereço (Ctrl+Shift+O → ⋮ → Adicionar novo favorito).
+
+**Todo dia (uns 2 minutos):**
+1. Abra https://www.mercadolivre.com.br/afiliados/hub logado na sua conta.
+2. Clique no favorito **Ler painel**. Ele rola a lista, lê até 120 produtos e baixa `painel-AAAA-MM-DD.json`.
+   Só lê a página: não clica em nada e não muda nada na conta.
+3. Rode `npm run painel-diario`. Ele pega o arquivo mais novo da pasta Downloads, escolhe as ofertas e monta o site e os posts.
+4. Confira em `npm run ver` e publique (envie para o GitHub e rode a rotina **Publicar site**, ou envie `publico/` para a hospedagem).
+
+**Como as ofertas são escolhidas:** desconto mínimo, no máximo 3 por categoria e sem repetir os
+últimos dias (os mesmos ajustes do `config.json`). A pontuação soma o desconto, a comissão, as
+vendas e a nota. A categoria é deduzida pelo título (`src/painel/categorias.js`).
+
+**Limites:** o painel não informa frete nem fim da promoção, então essas ofertas saem sem
+"frete grátis" e sem contagem regressiva. A lista do painel muda ao longo do dia.

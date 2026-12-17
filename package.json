@@ -11,7 +11,10 @@
     "gerar": "node src/gerar.js",
     "diario": "node src/coletar.js && node src/gerar.js",
     "exemplo": "node src/exemplo.js && node src/gerar.js",
-    "ver": "node src/servir.js"
+    "ver": "node src/servir.js",
+    "painel": "node src/painel/importar.js",
+    "painel-diario": "node src/painel/importar.js && node src/gerar.js",
+    "favorito": "node src/painel/favorito.js"
   },
   "engines": {
     "node": ">=20"

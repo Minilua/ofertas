@@ -60,6 +60,10 @@ export async function gerarArte(oferta, foto, marca, formato) {
   textos.push(`<line x1="70" y1="${y - 13}" x2="${70 + de.length * 20.5}" y2="${y - 13}" stroke="#666" stroke-width="4"/>`);
   y += story ? 130 : 115;
   textos.push(`<text x="66" y="${y}" ${FONTE} font-size="${story ? 120 : 104}" font-weight="800" fill="${marca.corDestaque}">${escapar(reais(oferta.preco))}</text>`);
+  if (oferta.soPix) {
+    y += story ? 70 : 56;
+    textos.push(`<text x="70" y="${y}" ${FONTE} font-size="38" font-weight="700" fill="#00a650">NO PIX</text>`);
+  }
   if (oferta.freteGratis) {
     y += story ? 90 : 70;
     textos.push(`<text x="70" y="${y}" ${FONTE} font-size="40" font-weight="700" fill="#00a650">FRETE GRÁTIS</text>`);

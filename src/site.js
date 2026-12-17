@@ -87,6 +87,7 @@ a{color:inherit}img{max-width:100%}
 .card.encerrada .btn{background:#E6E6EE;color:var(--suave);pointer-events:none}
 .card.encerrada .cad{display:none}
 .tag-relampago{position:absolute;top:44px;right:12px;background:var(--azul-esc);color:var(--amarelo);font-weight:800;font-size:11.5px;border-radius:8px;padding:3px 8px;letter-spacing:.03em}
+.pix{font-size:14px;font-weight:700;color:var(--verde)}
 /* textos */
 .texto{background:#fff;border-radius:16px;padding:28px;max-width:820px;margin:28px auto}
 .texto h1{margin-top:0;font-size:30px}.texto h2{font-size:20px;margin-top:28px}
@@ -159,7 +160,7 @@ export function gerarSite({ ofertas, dataBR, exemplo, cfg }) {
         ${o.terminaEm ? `<div class="relogio">⏰ <span class="rot">Termina ${fimBR(o.terminaEm)}</span> <b></b></div>` : ''}
         <h3 class="tit">${escapar(o.titulo)}</h3>
         <span class="de">${reais(o.precoAntigo)}</span>
-        <span class="por">${reais(o.preco)}</span>
+        <span class="por">${reais(o.preco)}${o.soPix ? '<small class="pix"> no Pix</small>' : ''}</span>
         <span class="eco">Você economiza ${reais(o.precoAntigo - o.preco)}</span>
         ${o.freteGratis ? '<span class="frete">✓ Frete grátis</span>' : ''}
         <a class="btn" href="${escapar(o.linkAfiliado)}" target="_blank" rel="sponsored nofollow noopener">Quero esta oferta<span class="cad">🔒 compra segura no Mercado Livre</span></a>
