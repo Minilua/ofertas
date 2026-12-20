@@ -114,3 +114,11 @@ document.querySelectorAll('.copiar').forEach((b) => b.addEventListener('click', 
 // Domínio próprio no GitHub Pages (ex.: ofertas.seusite.com.br). Vazio = endereço do GitHub.
 if (marca.dominioProprio) fs.writeFileSync(path.join(PUBLICO, 'CNAME'), marca.dominioProprio.trim() + '\n');
 console.log(`\nSite gerado em publico/ (${ofertas.length} ofertas). Posts prontos em publico/posts/`);
+
+// A administração é atendida por Pages Functions somente no domínio oficial.
+if(process.env.CF_PAGES==='1'){
+  for(const [src,dst] of [['index.html','_painel.html'],['app.js','painel-app.js'],['marca.png','painel-marca.png']]){
+    fs.copyFileSync(path.join('admin-web',src),path.join(PUBLICO,dst))
+  }
+  fs.writeFileSync(path.join(PUBLICO,'_routes.json'),JSON.stringify({version:1,include:['/admin','/admin/*'],exclude:[]}))
+}
