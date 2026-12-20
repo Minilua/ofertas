@@ -119,12 +119,39 @@ ${urlCanonica ? `<link rel="canonical" href="${escapar(urlCanonica)}">` : ''}
 <meta property="og:title" content="${escapar(titulo)}">
 <meta property="og:description" content="${escapar(descricao)}">
 <meta property="og:image" content="${escapar((m.siteUrl || '') + 'logo.png')}">
-<style>${estilo(m)}</style>
+<style>${estilo(m)}body{background:#f6f7fb;color:#141937;font-family:"Segoe UI",Arial,sans-serif}
+.cx{max-width:1210px}.topo{background:white;box-shadow:0 1px 0 #e5e6ef}.topo .cx{height:76px;gap:36px}
+.marca{color:#141937;letter-spacing:-.55px;font-size:18px;font-weight:900}.marca b{color:#4936d9}
+.menu a{color:#404462;font-size:14px}.menu a.ativo,.menu a:hover{background:#f0efff;color:#442dc4}
+.find{display:flex;align-items:center;gap:10px;padding:0 15px;background:#f5f6fa;border:1px solid #e3e4ed;border-radius:12px;flex:1;color:#686f88}
+.find input{background:none;border:0;font:inherit;font-size:15px;height:42px;min-width:0;width:100%;outline:0}.find:focus-within{outline:2px solid #5245db}
+.palco{position:relative;border-radius:24px;overflow:hidden;margin-top:22px;background:linear-gradient(110deg,#16144d,#3e2acc 70%,#7964ff);color:white}
+.slide{position:relative;isolation:isolate;padding:26px 4%;display:flex;align-items:center;min-height:276px}
+[hidden],.filtrado .palco{display:none!important}
+.copy{width:52%;z-index:2}.label{display:flex;align-items:center;gap:10px;color:#ffe846;font-size:12px;font-weight:800;letter-spacing:1.8px}.label span{opacity:.55}
+.copy h2{font-size:clamp(24px,2.55vw,34px);line-height:1.12;letter-spacing:-1px;margin:12px 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.precos{display:flex;gap:12px;align-items:baseline;font-size:14px}.precos s{color:#d4d0ff;font-size:17px}.precos strong{font-size:32px;letter-spacing:-1px}
+.copy a{display:inline-flex;align-items:center;gap:25px;background:#ffe535;color:#131442;padding:9px 22px;margin-top:12px;border-radius:10px;text-decoration:none;font-weight:750}.copy a span{font-size:19px}
+.produto{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:35%;aspect-ratio:1;border-radius:50%;background:radial-gradient(white 33%,#e4e4ff);box-shadow:0 0 0 18px #ffffff20,0 0 0 43px #ffffff10,0 0 0 76px #ffffff09;display:grid;place-items:center}
+.produto img{width:83%;height:225px;object-fit:contain;mix-blend-mode:multiply}
+.badge{position:absolute;right:3%;top:10%;transform:rotate(9deg);background:#ffe535;color:#181749;width:88px;height:88px;border-radius:50%;display:grid;align-content:center;text-align:center;line-height:1;font-weight:900;font-size:30px;box-shadow:0 7px 15px #1b13572b}.badge small{font-size:15px;letter-spacing:2px;margin-top:4px}
+.pontos{position:absolute;left:calc(4% + 170px);bottom:35px;display:flex}.ponto{padding:10px 4px;cursor:pointer;background:none;border:none}.ponto:before{content:"";display:block;width:8px;height:8px;background:#ffffff73;border-radius:6px}.ponto[aria-pressed=true]:before{width:25px;background:white}
+#ofertas{padding-top:0;scroll-margin-top:85px}.meta{font-size:12px;color:#5c627b;margin:10px 0 17px}.chips{margin:0;gap:7px}.chip{font-size:14px;padding:8px 14px;font-weight:600;border-color:#dfe1ed}.chip.ativo,.chip:hover{background:#282064;border-color:#282064;color:white}
+.barra{display:flex;justify-content:space-between;align-items:center;margin:21px 0 14px}.barra h2{letter-spacing:-.8px;margin:0;font-size:27px}.barra small{font-size:14px;color:#5145ca;background:#eae8ff;padding:3px 9px;border-radius:8px;vertical-align:middle}.barra select{background:white;border:1px solid #dfe1ed;padding:8px;border-radius:9px;color:inherit;font:inherit;font-size:14px}
+.grade{grid-template-columns:repeat(4,minmax(0,1fr))}.card{border:1px solid #e6e7f0;box-shadow:0 3px 10px #14193705}.card .foto{aspect-ratio:auto;height:205px;padding:32px 22px 10px}.off,.num{font-size:13px;border-radius:7px;z-index:1}.off{background:#dbf7eb;color:#076640}.num{background:#efedff;color:#4234aa}.por{color:#171847;font-weight:800}.cat{font-size:11px}.eco,.frete{color:#087750}.btn{background:#33289f;color:white;margin-top:auto}.info{gap:7px}.tit{min-height:0}.eco{margin-bottom:8px}
+@media(max-width:1000px){.topo .cx{gap:12px}.menu a.some{display:none}.grade{grid-template-columns:repeat(3,minmax(0,1fr))}.produto img{height:175px}.badge{width:64px;height:64px;font-size:22px}}
+@media(max-width:760px){.cx{padding:0 13px}.topo .cx{height:auto;flex-wrap:wrap;gap:8px;padding-top:9px;padding-bottom:9px}.marca span{display:inline}.marca{font-size:15px;gap:6px}.marca img{width:32px;height:32px}.menu a{padding:6px;font-size:13px}.find{order:3;flex-basis:100%}.find input{height:36px;font-size:16px}.palco{margin-top:12px;border-radius:17px}.slide{min-height:222px;padding:16px 4% 33px}.copy{width:56%}.copy h2{font-size:19px;letter-spacing:-.4px;-webkit-line-clamp:3;margin:8px 0}.label{font-size:9px;gap:4px;letter-spacing:.5px}.precos{flex-wrap:wrap;gap:0 6px;line-height:1.25;font-size:11px}.precos s{width:100%;font-size:12px}.precos strong{font-size:23px}.copy a{padding:5px 14px;font-size:13px;margin-top:8px}.produto{width:49%;right:-10%}.produto img{height:112px;width:75%;margin-right:12%}.badge{font-size:17px;width:49px;height:49px;top:5%}.badge small{font-size:10px}.pontos{left:4%;bottom:1px}.meta{font-size:11px;margin:8px 0}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chip{white-space:nowrap;font-size:13px;padding:7px 12px}.barra{margin:9px 0}.barra h2{font-size:20px}.barra select{font-size:12px;padding:6px}.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card .foto{height:152px;padding:34px 9px 6px}.card .info{padding:8px 10px 12px}.card .off,.num{top:7px;font-size:11px;padding:2px 6px}.tit{font-size:13px}.por{font-size:20px}.cat{font-size:9px}.btn{font-size:12px;padding:10px 3px}.eco{font-size:11px}#ofertas{scroll-margin-top:105px}}
+@media(max-width:380px){.menu a.ativo{display:none}.barra small{display:none}.label svg{display:none}}
+@media(min-width:761px){.topo .cx,.marca,.menu{white-space:nowrap}}
+.find{min-width:0}.slide:first-child .produto img{max-width:94%}.produto img{width:90%}.tit{min-height:4.05em}.chips{scrollbar-width:thin}.card[hidden]{display:none!important}
+@media(max-width:760px){.produto{right:-7%;width:46%}.produto img{width:77%;margin-right:10%}.chips{scrollbar-width:none}.barra select{max-width:42%}}
+.produto{overflow:hidden}.btn{font-weight:700}@media(max-width:760px){.card .btn{font-size:12px}}
+</style>
 </head>
 <body>
 <header class="topo"><div class="cx">
   <a class="marca" href="index.html"><img src="icone.png" alt=""><span>ACHADINHOS <b>DO DIA</b></span></a>
-  <nav class="menu">${menu}</nav>
+  ${ativo==='ofertas'?'<label class="find"><svg viewBox="0 0 24 24" width="21" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="busca" type="search" placeholder="Buscar produto ou número da oferta" aria-label="Buscar ofertas"></label>':''}<nav class="menu">${menu}</nav>
 </div></header>
 ${corpo}
 <footer class="rodape"><div class="cx">
@@ -163,43 +190,32 @@ export function gerarSite({ ofertas, dataBR, exemplo, cfg }) {
         <span class="por">${reais(o.preco)}${o.soPix ? '<small class="pix"> no Pix</small>' : ''}</span>
         <span class="eco">Você economiza ${reais(o.precoAntigo - o.preco)}</span>
         ${o.freteGratis ? '<span class="frete">✓ Frete grátis</span>' : ''}
-        <a class="btn" href="${escapar(o.linkAfiliado)}" target="_blank" rel="sponsored nofollow noopener">Quero esta oferta<span class="cad">🔒 compra segura no Mercado Livre</span></a>
+        <a class="btn" href="${escapar(o.linkAfiliado)}" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre ↗</a>
       </div>
     </article>`).join('');
 
+  const destaques = ofertas.filter(o=>!o.terminaEm).sort((a,b)=>b.desconto-a.desconto).slice(0,3);
   const corpoInicio = `
-<section class="hero"><div class="cx">
-  <h1>As melhores ofertas do dia,<br><em>escolhidas a dedo.</em></h1>
-  <p>Todo dia a gente garimpa os maiores descontos do Mercado Livre e junta tudo aqui. Viu uma oferta no Instagram? Digite o número dela na busca.</p>
-  <div class="numeros">
-    <div><b>${ofertas.length}</b><span>ofertas hoje</span></div>
-    <div><b>até ${maiorDesc}%</b><span>de desconto</span></div>
-    <div><b>${reais(economia)}</b><span>de economia somada</span></div>
-    <div><b>${dataBR}</b><span>última atualização</span></div>
-  </div>
-</div></section>
-<main class="cx">
-  <div class="ferramentas">
-    <div class="busca">
-      <input id="busca" type="search" placeholder="Busque pelo nome ou pelo número da oferta (ex.: 3)" aria-label="Buscar ofertas">
-      <select id="ordem" aria-label="Ordenar">
+<main class="cx"><h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Achadinhos do Dia · Ofertas do Mercado Livre</h1>
+${destaques.length ? `<section class="palco" aria-label="Ofertas em destaque">
+${destaques.map((o,i)=>`<div class="slide" ${i?'hidden':''}>
+<div class="copy"><div class="label"><svg width="15" height="17" viewBox="0 0 16 18" fill="currentColor"><path d="M8 0 1 11h6l-1 7 9-12H9l2-6z"/></svg> DESTAQUE DO DIA <span> / </span> #${o.numero}</div>
+<h2>${escapar(o.titulo)}</h2>
+<div class="precos"><s>${reais(o.precoAntigo)}</s><strong>${reais(o.preco)}</strong>${o.soPix?' no Pix':''}</div>
+<a href="${escapar(o.linkAfiliado)}" rel="sponsored nofollow noopener" target="_blank">Ver oferta <span>↗</span></a></div>
+<div class="produto"><img src="img/${escapar(o.id)}.jpg" alt="${escapar(o.titulo)}"></div>
+<div class="badge">${o.desconto}%<small>OFF</small></div></div>`).join('')}
+${destaques.length>1?`<div class="pontos">${destaques.map((o,i)=>`<button class="ponto" aria-label="Destaque ${i+1}" aria-pressed="${!i}"></button>`).join('')}</div>`:''}
+</section>`:''}
+<section class="secao" id="ofertas">
+<div class="meta">Seleção de ${dataBR} · Preços e estoque sujeitos a alteração no Mercado Livre. Podemos receber comissão pelas compras.</div>
+    <div class="chips" id="chips"><button class="chip ativo" data-cat="">Todas</button>${categorias.map((c) => `<button class="chip" data-cat="${escapar(c)}">${escapar(c)}</button>`).join('')}</div>
+<div class="barra"><h2>Ofertas do dia <small id="total" aria-live="polite">${ofertas.length}</small></h2>      <select id="ordem" aria-label="Ordenar">
         <option value="num">Ordem do dia</option>
         <option value="desc">Maior desconto</option>
         <option value="menor">Menor preço</option>
         <option value="maior">Maior preço</option>
-      </select>
-    </div>
-    <div class="chips" id="chips"><button class="chip ativo" data-cat="">Todas</button>${categorias.map((c) => `<button class="chip" data-cat="${escapar(c)}">${escapar(c)}</button>`).join('')}</div>
-  </div>
-  <div class="selos">
-    <div class="selo"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><div><b>Compra Garantida</b><span>Pelo Mercado Livre: produto certo ou seu dinheiro de volta</span></div></div>
-    <div class="selo"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><div><b>Pagamento protegido</b><span>Feito direto no Mercado Livre, com Pix, cartão ou boleto</span></div></div>
-    <div class="selo"><div class="ic v"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><div><b>Entrega rastreada</b><span>Acompanhe o pedido pelo app do Mercado Livre</span></div></div>
-    <div class="selo"><div class="ic v"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><div><b>Desconto de verdade</b><span>Só entra produto com preço menor que o anterior</span></div></div>
-  </div>
-  <section class="secao" id="ofertas">
-    <h2>Ofertas de ${dataBR}</h2>
-    <p class="sub">Preços conferidos no Mercado Livre na hora da atualização.</p>
+      </select></div>
     ${exemplo ? '<p class="aviso">Ofertas de EXEMPLO, só para ver o visual. Com o app do Mercado Livre aprovado, aqui entram as ofertas reais.</p>' : ''}
     <div class="grade" id="grade">${cards}</div>
     <p class="vazio" id="vazio">Nenhuma oferta encontrada. Tente outra palavra ou escolha "Todas".</p>
@@ -234,6 +250,8 @@ export function gerarSite({ ofertas, dataBR, exemplo, cfg }) {
       const ok = (!cat || c.dataset.cat === cat) && (!q || (/^\\d+$/.test(q) ? c.dataset.num === q : sem(c.dataset.busca).includes(q)));
       c.hidden = !ok; if (ok) vis++;
     }
+    document.getElementById('total').textContent=vis;
+    document.body.classList.toggle('filtrado',Boolean(q||cat));
     vazio.style.display = vis ? 'none' : 'block';
     const f = { num: (a, b) => a.dataset.num - b.dataset.num, desc: (a, b) => b.dataset.desc - a.dataset.desc,
       menor: (a, b) => a.dataset.preco - b.dataset.preco, maior: (a, b) => b.dataset.preco - a.dataset.preco }[ordem.value];
@@ -244,6 +262,10 @@ export function gerarSite({ ofertas, dataBR, exemplo, cfg }) {
     const b = e.target.closest('.chip'); if (!b) return;
     document.querySelectorAll('.chip').forEach((x) => x.classList.toggle('ativo', x === b));
     cat = b.dataset.cat; aplicar();
+  });
+  document.querySelectorAll('.ponto').forEach((btn,i)=>btn.onclick=()=>{
+    document.querySelectorAll('.slide').forEach((el,j)=>el.hidden=i!==j);
+    document.querySelectorAll('.ponto').forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
   });
   // Contagem regressiva: usa a data de fim vinda do Mercado Livre. Ao zerar, a oferta aparece como encerrada.
   const comFim = cards.filter((c) => c.dataset.fim);
