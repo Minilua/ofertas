@@ -79,6 +79,17 @@ if (!exemplo && shopee?.data === data) {
     vitrine.push({ ...item, numero: vitrine.length + 1, categoria: 'Shopee', loja: 'Shopee' });
   }
 }
+// Edição pontual vinculada ao catálogo do mesmo dia, somente na vitrine.
+const shein = lerJson(path.join(DADOS, 'shein.json'), null);
+if (!exemplo && shein?.data === data && vitrine.length === 18) {
+  for (const { foto, ...item } of shein.ofertas) {
+    if (!/^SHEIN\d+S\d+$/.test(item.id) || !/^https:\/\/onelink\.shein\.com\/[\w-]+\/[\w-]+\?ismg_ol=[\w%.-]+$/.test(item.linkAfiliado)) {
+      throw new Error('Oferta SHEIN inválida');
+    }
+    fs.writeFileSync(path.join(PUBLICO, 'img', item.id + '.jpg'), Buffer.from(foto, 'base64'));
+    vitrine.push({ ...item, numero: vitrine.length + 1, categoria: 'SHEIN', loja: 'SHEIN' });
+  }
+}
 gerarSite({ ofertas: vitrine, dataBR, exemplo, cfg });
 
 const posts = ofertas.map((o) => {

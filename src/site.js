@@ -160,7 +160,7 @@ ${corpo}
     <div><h4>Site</h4><a href="index.html">Ofertas do dia</a><a href="index.html#como-funciona">Como funciona</a><a href="sobre.html">Sobre nós</a><a href="privacidade.html">Privacidade</a></div>
     <div><h4>Siga a gente</h4><a href="https://www.instagram.com/${escapar(insta)}/" rel="noopener" target="_blank">Instagram</a>${m.facebook ? `<a href="${escapar(m.facebook)}" rel="noopener" target="_blank">Facebook</a>` : ''}</div>
   </div>
-  <div class="legal">Participamos dos programas de afiliados do Mercado Livre e da Shopee. Podemos receber comissão pelas compras feitas pelos nossos links, sem custo adicional para você. Confira preço, estoque e frete na loja antes de comprar. © ${ANO} ${escapar(m.nome)}.</div>
+  <div class="legal">Participamos dos programas de afiliados do Mercado Livre, da Shopee e da SHEIN. Podemos receber comissão pelas compras feitas pelos nossos links, sem custo adicional para você. Confira preço, estoque e frete na loja antes de comprar. © ${ANO} ${escapar(m.nome)}.</div>
 </div></footer>
 ${script}
 </body>
@@ -176,7 +176,6 @@ export function gerarSite({ ofertas, dataBR, exemplo, cfg }) {
 
   const categorias = [...new Set(ofertas.map((o) => o.categoria))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
   const maiorDesc = ofertas.reduce((x, o) => Math.max(x, o.desconto), 0);
-  const economia = ofertas.reduce((s, o) => s + (o.precoAntigo - o.preco), 0);
 
   const cards = ofertas.map((o) => `
     <article class="card" id="oferta-${o.numero}" data-num="${o.numero}" data-cat="${escapar(o.categoria)}" data-preco="${o.preco}" data-desc="${o.desconto}" data-busca="${escapar((o.titulo + ' ' + o.categoria).toLowerCase())}"${o.terminaEm ? ` data-fim="${escapar(o.terminaEm)}"` : ''}>
@@ -186,15 +185,15 @@ export function gerarSite({ ofertas, dataBR, exemplo, cfg }) {
         <span class="cat">${escapar(o.categoria)}</span>
         ${o.terminaEm ? `<div class="relogio">⏰ <span class="rot">Termina ${fimBR(o.terminaEm)}</span> <b></b></div>` : ''}
         <h3 class="tit">${escapar(o.titulo)}</h3>
-        <span class="de">${reais(o.precoAntigo)}</span>
+        ${o.precoAntigo ? `<span class="de">${reais(o.precoAntigo)}</span>` : ''}
         <span class="por">${reais(o.preco)}${o.soPix ? '<small class="pix"> no Pix</small>' : ''}</span>
-        <span class="eco">Você economiza ${reais(o.precoAntigo - o.preco)}</span>
+        <span class="eco">${o.precoAntigo ? 'Você economiza ' + reais(o.precoAntigo - o.preco) : 'O preço pode variar conforme a opção escolhida.'}</span>
         ${o.freteGratis ? '<span class="frete">✓ Frete grátis</span>' : ''}
-        <a class="btn" href="${escapar(o.linkAfiliado)}" target="_blank" rel="sponsored nofollow noopener">${o.loja === 'Shopee' ? 'Ver na Shopee' : 'Ver no Mercado Livre'} ↗</a>
+        <a class="btn" href="${escapar(o.linkAfiliado)}" target="_blank" rel="sponsored nofollow noopener">${o.loja ? 'Ver na ' + escapar(o.loja) : 'Ver no Mercado Livre'} ↗</a>
       </div>
     </article>`).join('');
 
-  const destaques = ofertas.filter(o=>!o.terminaEm && o.loja !== 'Shopee').sort((a,b)=>b.desconto-a.desconto).slice(0,3);
+  const destaques = ofertas.filter(o=>!o.terminaEm && !o.loja).sort((a,b)=>b.desconto-a.desconto).slice(0,3);
   const corpoInicio = `
 <main class="cx"><h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Achadinhos do Dia · Ofertas das lojas parceiras</h1>
 ${destaques.length ? `<section class="palco" aria-label="Ofertas em destaque">
@@ -319,7 +318,7 @@ ${destaques.length>1?`<div class="pontos">${destaques.map((o,i)=>`<button class=
   <li>Evitamos repetir a mesma oferta por vários dias seguidos.</li>
 </ul>
 <h2>Transparência</h2>
-<p>Participamos dos programas de afiliados do Mercado Livre e da Shopee. Podemos receber comissão pelas compras feitas pelos nossos links, sem custo adicional para você.</p>
+<p>Participamos dos programas de afiliados do Mercado Livre, da Shopee e da SHEIN. Podemos receber comissão pelas compras feitas pelos nossos links, sem custo adicional para você.</p>
 <p>Nas redes sociais, as publicações com links de afiliado são marcadas como publicidade (#publi).</p>
 <h2>Quem vende e entrega</h2>
 <p>Nós não vendemos nada diretamente. A compra, o pagamento, a entrega, as trocas e a garantia são feitos pela plataforma e pelo vendedor do anúncio. Em caso de problema com um pedido, fale com o Mercado Livre pela sua conta de comprador.</p>
