@@ -156,11 +156,11 @@ ${urlCanonica ? `<link rel="canonical" href="${escapar(urlCanonica)}">` : ''}
 ${corpo}
 <footer class="rodape"><div class="cx">
   <div class="cols">
-    <div><h4>${escapar(m.nome)}</h4><p>As melhores ofertas do dia, escolhidas a dedo. Todo dia a gente garimpa produtos do Mercado Livre com desconto de verdade.</p></div>
+    <div><h4>${escapar(m.nome)}</h4><p>As melhores ofertas do dia, escolhidas a dedo. Todo dia a gente garimpa produtos das lojas parceiras com desconto de verdade.</p></div>
     <div><h4>Site</h4><a href="index.html">Ofertas do dia</a><a href="index.html#como-funciona">Como funciona</a><a href="sobre.html">Sobre nós</a><a href="privacidade.html">Privacidade</a></div>
     <div><h4>Siga a gente</h4><a href="https://www.instagram.com/${escapar(insta)}/" rel="noopener" target="_blank">Instagram</a>${m.facebook ? `<a href="${escapar(m.facebook)}" rel="noopener" target="_blank">Facebook</a>` : ''}</div>
   </div>
-  <div class="legal">Participamos do Programa de Afiliados do Mercado Livre: ao comprar pelos nossos links você paga o mesmo preço e nós podemos receber uma comissão. Preços, estoque e frete são do Mercado Livre no momento da atualização e podem mudar a qualquer momento. A compra, a entrega e o atendimento são feitos pelo Mercado Livre e pelo vendedor. Não somos o Mercado Livre nem temos vínculo com ele além do programa de afiliados. © ${ANO} ${escapar(m.nome)}.</div>
+  <div class="legal">Participamos dos programas de afiliados do Mercado Livre e da Shopee. Podemos receber comissão pelas compras feitas pelos nossos links, sem custo adicional para você. Confira preço, estoque e frete na loja antes de comprar. © ${ANO} ${escapar(m.nome)}.</div>
 </div></footer>
 ${script}
 </body>
@@ -190,13 +190,13 @@ export function gerarSite({ ofertas, dataBR, exemplo, cfg }) {
         <span class="por">${reais(o.preco)}${o.soPix ? '<small class="pix"> no Pix</small>' : ''}</span>
         <span class="eco">Você economiza ${reais(o.precoAntigo - o.preco)}</span>
         ${o.freteGratis ? '<span class="frete">✓ Frete grátis</span>' : ''}
-        <a class="btn" href="${escapar(o.linkAfiliado)}" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre ↗</a>
+        <a class="btn" href="${escapar(o.linkAfiliado)}" target="_blank" rel="sponsored nofollow noopener">${o.loja === 'Shopee' ? 'Ver na Shopee' : 'Ver no Mercado Livre'} ↗</a>
       </div>
     </article>`).join('');
 
-  const destaques = ofertas.filter(o=>!o.terminaEm).sort((a,b)=>b.desconto-a.desconto).slice(0,3);
+  const destaques = ofertas.filter(o=>!o.terminaEm && o.loja !== 'Shopee').sort((a,b)=>b.desconto-a.desconto).slice(0,3);
   const corpoInicio = `
-<main class="cx"><h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Achadinhos do Dia · Ofertas do Mercado Livre</h1>
+<main class="cx"><h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Achadinhos do Dia · Ofertas das lojas parceiras</h1>
 ${destaques.length ? `<section class="palco" aria-label="Ofertas em destaque">
 ${destaques.map((o,i)=>`<div class="slide" ${i?'hidden':''}>
 <div class="copy"><div class="label"><svg width="15" height="17" viewBox="0 0 16 18" fill="currentColor"><path d="M8 0 1 11h6l-1 7 9-12H9l2-6z"/></svg> DESTAQUE DO DIA <span> / </span> #${o.numero}</div>
@@ -208,7 +208,7 @@ ${destaques.map((o,i)=>`<div class="slide" ${i?'hidden':''}>
 ${destaques.length>1?`<div class="pontos">${destaques.map((o,i)=>`<button class="ponto" aria-label="Destaque ${i+1}" aria-pressed="${!i}"></button>`).join('')}</div>`:''}
 </section>`:''}
 <section class="secao" id="ofertas">
-<div class="meta">Seleção de ${dataBR} · Preços e estoque sujeitos a alteração no Mercado Livre. Podemos receber comissão pelas compras.</div>
+<div class="meta">Seleção de ${dataBR} · Preços e estoque sujeitos a alteração nas lojas. Podemos receber comissão pelas compras.</div>
     <div class="chips" id="chips"><button class="chip ativo" data-cat="">Todas</button>${categorias.map((c) => `<button class="chip" data-cat="${escapar(c)}">${escapar(c)}</button>`).join('')}</div>
 <div class="barra"><h2>Ofertas do dia <small id="total" aria-live="polite">${ofertas.length}</small></h2>      <select id="ordem" aria-label="Ordenar">
         <option value="num">Ordem do dia</option>
@@ -224,9 +224,9 @@ ${destaques.length>1?`<div class="pontos">${destaques.map((o,i)=>`<button class=
     <h2>Como funciona</h2>
     <p class="sub">Simples assim, e você não paga nada a mais por isso.</p>
     <div class="passos">
-      <div class="passo"><i>1</i><h3>A gente garimpa</h3><p>Todo dia olhamos as categorias mais procuradas do Mercado Livre e separamos só os produtos com desconto de verdade.</p></div>
+      <div class="passo"><i>1</i><h3>A gente garimpa</h3><p>Todo dia olhamos as categorias mais procuradas nas lojas parceiras e separamos só os produtos com desconto de verdade.</p></div>
       <div class="passo"><i>2</i><h3>Você escolhe</h3><p>As ofertas ficam numeradas aqui e nas nossas redes. Achou uma no Instagram? Busque pelo número.</p></div>
-      <div class="passo"><i>3</i><h3>Compra no Mercado Livre</h3><p>O botão leva direto ao anúncio. Pagamento, entrega e garantia são do Mercado Livre, com toda a segurança dele.</p></div>
+      <div class="passo"><i>3</i><h3>Compre na loja</h3><p>O botão leva ao anúncio. Confira o valor final, a entrega e a garantia na plataforma indicada.</p></div>
     </div>
   </section>
   <section class="secao">
@@ -300,8 +300,8 @@ ${destaques.length>1?`<div class="pontos">${destaques.map((o,i)=>`<button class=
 
   const url = m.siteUrl || '';
   fs.writeFileSync(path.join(PUBLICO, 'index.html'), pagina(m, {
-    titulo: `${m.nome} · Ofertas do dia no Mercado Livre`,
-    descricao: `As melhores ofertas do dia no Mercado Livre, escolhidas a dedo. ${ofertas.length} ofertas com até ${maiorDesc}% de desconto.`,
+    titulo: `${m.nome} · Ofertas do dia nas lojas parceiras`,
+    descricao: `As melhores ofertas do dia nas lojas parceiras, escolhidas a dedo. ${ofertas.length} ofertas com até ${maiorDesc}% de desconto.`,
     ativo: 'ofertas', corpo: corpoInicio, script, urlCanonica: url,
   }));
 
@@ -313,17 +313,17 @@ ${destaques.length>1?`<div class="pontos">${destaques.map((o,i)=>`<button class=
 <p>O ${escapar(m.nome)} nasceu para poupar o seu tempo: em vez de você passar horas procurando promoção, a gente faz isso todo dia e entrega só o que vale a pena.</p>
 <h2>Como escolhemos as ofertas</h2>
 <ul>
-  <li>Olhamos todos os dias os produtos mais vendidos e procurados de várias categorias do Mercado Livre.</li>
+  <li>Olhamos todos os dias os produtos mais vendidos e procurados de várias categorias das lojas parceiras.</li>
   <li>Só entram produtos com desconto real de pelo menos ${cfg.coleta.descontoMinimo}% em relação ao preço anterior.</li>
-  <li>Damos preferência a anúncios com frete grátis e bem colocados no Mercado Livre.</li>
+  <li>Damos preferência a anúncios com frete grátis e bem avaliados.</li>
   <li>Evitamos repetir a mesma oferta por vários dias seguidos.</li>
 </ul>
 <h2>Transparência</h2>
-<p>Participamos do Programa de Afiliados do Mercado Livre. Quando você compra a partir de um link nosso, o Mercado Livre pode nos pagar uma pequena comissão. <strong>O preço para você é exatamente o mesmo.</strong> É isso que mantém o site e as nossas redes funcionando.</p>
+<p>Participamos dos programas de afiliados do Mercado Livre e da Shopee. Podemos receber comissão pelas compras feitas pelos nossos links, sem custo adicional para você.</p>
 <p>Nas redes sociais, as publicações com links de afiliado são marcadas como publicidade (#publi).</p>
 <h2>Quem vende e entrega</h2>
-<p>Nós não vendemos nada diretamente. A compra, o pagamento, a entrega, as trocas e a garantia são feitos pelo Mercado Livre e pelo vendedor do anúncio. Em caso de problema com um pedido, fale com o Mercado Livre pela sua conta de comprador.</p>
-<p>Os preços mostrados aqui são os do Mercado Livre no momento da nossa atualização e podem mudar. Sempre confira o valor final no anúncio antes de comprar.</p>
+<p>Nós não vendemos nada diretamente. A compra, o pagamento, a entrega, as trocas e a garantia são feitos pela plataforma e pelo vendedor do anúncio. Em caso de problema com um pedido, fale com o Mercado Livre pela sua conta de comprador.</p>
+<p>Os preços mostrados aqui são os das lojas no momento da nossa atualização e podem mudar. Sempre confira o valor final no anúncio antes de comprar.</p>
 <h2>Fale com a gente</h2>
 <p>Mande uma mensagem no Instagram <a href="https://www.instagram.com/${escapar(insta)}/" target="_blank" rel="noopener">@${escapar(insta)}</a>${m.facebook ? ` ou na nossa <a href="${escapar(m.facebook)}" target="_blank" rel="noopener">Página no Facebook</a>` : ''}${m.email ? ` ou por e-mail: <a href="mailto:${escapar(m.email)}">${escapar(m.email)}</a>` : ''}.</p>
 </article></main>`,
@@ -339,8 +339,8 @@ ${destaques.length>1?`<div class="pontos">${destaques.map((o,i)=>`<button class=
 <p>Este site não tem cadastro, login nem formulário. Não pedimos nem guardamos o seu nome, e-mail, telefone ou qualquer dado pessoal.</p>
 <p>A busca e os filtros de ofertas funcionam no seu próprio navegador: o que você digita não é enviado para nós.</p>
 <p>O servidor que hospeda o site pode registrar dados técnicos de acesso (como endereço IP, data e hora e o navegador usado), como faz qualquer site, para segurança e funcionamento.</p>
-<h2>Links para o Mercado Livre</h2>
-<p>Os botões de oferta levam ao site do Mercado Livre com um código de afiliado. Esse código serve para o Mercado Livre saber que a visita veio daqui. Ao entrar no Mercado Livre, vale a política de privacidade dele, que você encontra no próprio site do Mercado Livre.</p>
+<h2>Links para lojas parceiras</h2>
+<p>Os links incluem códigos de afiliado para identificar a origem da visita. Ao abrir um anúncio, consulte a política de privacidade da plataforma de destino.</p>
 <h2>Cookies</h2>
 <p>Este site não usa cookies próprios nem ferramentas de rastreamento de terceiros. Se isso mudar (por exemplo, para medir visitas), esta página será atualizada antes.</p>
 <h2>Seus direitos</h2>

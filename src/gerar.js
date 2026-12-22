@@ -67,7 +67,19 @@ const cards = ofertas.map((o) => `
     </div>
   </article>`).join('');
 
-gerarSite({ ofertas, dataBR, exemplo, cfg });
+// A seleção adicional vale só para a edição aprovada e não alimenta os posts.
+const shopee = lerJson(path.join(DADOS, 'shopee.json'), null);
+const vitrine = [...ofertas];
+if (!exemplo && shopee?.data === data) {
+  for (const { foto, ...item } of shopee.ofertas) {
+    if (!/^SH\d+$/.test(item.id) || !/^https:\/\/s\.shopee\.com\.br\/[A-Za-z0-9]+$/.test(item.linkAfiliado)) {
+      throw new Error('Oferta Shopee inválida');
+    }
+    fs.writeFileSync(path.join(PUBLICO, 'img', item.id + '.jpg'), Buffer.from(foto, 'base64'));
+    vitrine.push({ ...item, numero: vitrine.length + 1, categoria: 'Shopee', loja: 'Shopee' });
+  }
+}
+gerarSite({ ofertas: vitrine, dataBR, exemplo, cfg });
 
 const posts = ofertas.map((o) => {
   const campo = (rede, rotulo) => `
