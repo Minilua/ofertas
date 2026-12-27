@@ -82,14 +82,16 @@ if (!exemplo && shopee?.data === data) {
 // Edição pontual vinculada ao catálogo do mesmo dia, somente na vitrine.
 const shein = lerJson(path.join(DADOS, 'shein.json'), null);
 if (!exemplo && shein?.data === data && shein.ofertas?.length === 6 &&
-    ofertas.length > 0 && ofertas.length <= 12 &&
-    shopee?.data === data && shopee.ofertas?.length === 6) {
-  for (const { foto, ...item } of shein.ofertas) {
+    ofertas.length > 0 && ofertas.length <= 12) {
+  // Manter os números anunciados mesmo se a Shopee entrar mais tarde.
+  const firstShein = ofertas.length + 7;
+  if (vitrine.length >= firstShein) throw new Error('Conflito de numeração SHEIN');
+  for (const [i, { foto, ...item }] of shein.ofertas.entries()) {
     if (!/^SHEIN\d+S\d+$/.test(item.id) || !/^https:\/\/onelink\.shein\.com\/[\w-]+\/[\w-]+\?ismg_ol=[\w%.-]+$/.test(item.linkAfiliado)) {
       throw new Error('Oferta SHEIN inválida');
     }
     fs.writeFileSync(path.join(PUBLICO, 'img', item.id + '.jpg'), Buffer.from(foto, 'base64'));
-    vitrine.push({ ...item, numero: vitrine.length + 1, categoria: 'SHEIN', loja: 'SHEIN' });
+    vitrine.push({ ...item, numero: firstShein + i, categoria: 'SHEIN', loja: 'SHEIN' });
   }
 }
 gerarSite({ ofertas: vitrine, dataBR, exemplo, cfg });
