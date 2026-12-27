@@ -9,7 +9,12 @@ import { gerarSite } from './site.js';
 
 const cfg = config();
 const marca = cfg.marca;
-const { data, ofertas, exemplo } = lerJson(path.join(DADOS, 'ofertas.json'));
+import {catalog} from './lojas.js';
+const ml = lerJson(path.join(DADOS, 'ofertas.json'), null);
+const exemplo = ml?.exemplo;
+const shopee = exemplo ? null : lerJson(path.join(DADOS, 'shopee.json'), null);
+const shein = exemplo ? null : lerJson(path.join(DADOS, 'shein.json'), null);
+const {data, mercado: ofertas, base} = catalog(ml,shopee,shein);
 const linksManuais = lerJson(path.join(DADOS, 'links-manuais.json'), {});
 
 fs.rmSync(PUBLICO, { recursive: true, force: true });
@@ -68,23 +73,20 @@ const cards = ofertas.map((o) => `
   </article>`).join('');
 
 // A seleção adicional vale só para a edição aprovada e não alimenta os posts.
-const shopee = lerJson(path.join(DADOS, 'shopee.json'), null);
 const vitrine = [...ofertas];
 if (!exemplo && shopee?.data === data) {
-  for (const { foto, ...item } of shopee.ofertas) {
+  for (const [i, { foto, ...item }] of shopee.ofertas.entries()) {
     if (!/^SH\d+$/.test(item.id) || !/^https:\/\/s\.shopee\.com\.br\/[A-Za-z0-9]+$/.test(item.linkAfiliado)) {
       throw new Error('Oferta Shopee inválida');
     }
     fs.writeFileSync(path.join(PUBLICO, 'img', item.id + '.jpg'), Buffer.from(foto, 'base64'));
-    vitrine.push({ ...item, numero: vitrine.length + 1, categoria: 'Shopee', loja: 'Shopee' });
+    vitrine.push({ ...item, numero: base + i + 1, categoria: 'Shopee', loja: 'Shopee' });
   }
 }
 // Edição pontual vinculada ao catálogo do mesmo dia, somente na vitrine.
-const shein = lerJson(path.join(DADOS, 'shein.json'), null);
-if (!exemplo && shein?.data === data && shein.ofertas?.length === 6 &&
-    ofertas.length > 0 && ofertas.length <= 12) {
+if (!exemplo && shein?.data === data && shein.ofertas?.length === 6) {
   // Manter os números anunciados mesmo se a Shopee entrar mais tarde.
-  const firstShein = ofertas.length + 7;
+  const firstShein = base + 7;
   if (vitrine.length >= firstShein) throw new Error('Conflito de numeração SHEIN');
   for (const [i, { foto, ...item }] of shein.ofertas.entries()) {
     if (!/^SHEIN\d+S\d+$/.test(item.id) || !/^https:\/\/onelink\.shein\.com\/[\w-]+\/[\w-]+\?ismg_ol=[\w%.-]+$/.test(item.linkAfiliado)) {
@@ -140,7 +142,7 @@ document.querySelectorAll('.copiar').forEach((b) => b.addEventListener('click', 
 
 // Domínio próprio no GitHub Pages (ex.: ofertas.seusite.com.br). Vazio = endereço do GitHub.
 if (marca.dominioProprio) fs.writeFileSync(path.join(PUBLICO, 'CNAME'), marca.dominioProprio.trim() + '\n');
-console.log(`\nSite gerado em publico/ (${ofertas.length} ofertas). Posts prontos em publico/posts/`);
+console.log(`\nSite gerado em publico/ (${vitrine.length} ofertas). Posts prontos em publico/posts/`);
 
 // A administração é atendida por Pages Functions somente no domínio oficial.
 if(process.env.CF_PAGES==='1'){

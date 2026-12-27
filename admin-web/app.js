@@ -66,13 +66,13 @@ const btn=(action,title,disabled=false)=>'<button class="primary" data-action="'
 function render(){
  const s=state
  $('date').textContent=date(s.day)+'  /  Brasília'
- $('summary').textContent='Modo '+labels[s.mode][0]+' · '+s.live.ofertas.length+' ofertas na última seleção publicada · '+s.items.length+' produtos elegíveis na coleta de hoje'
+ $('summary').textContent='Modo '+labels[s.mode][0]+' · '+s.live.ofertas.length+' ofertas na última seleção publicada do Mercado Livre · '+s.items.length+' produtos elegíveis na coleta de hoje'
  $('modes').innerHTML=Object.entries(labels).map(([k,[name,desc]])=>'<button data-mode="'+k+'" aria-pressed="'+(k===s.mode)+'" class="mode '+(k===s.mode?'active':'')+'"><i></i><strong>'+name+'</strong><span>'+desc+'</span></button>').join('')
  $('nav').innerHTML=Object.entries(tabs).map(([id,title])=>'<button data-tab="'+id+'" class="'+(id===tab?'active':'')+'">'+title+'</button>').join('')
  const panel=(name,content)=>'<div class="panel"><h2>'+name+'</h2>'+content+'</div>'
  let content=''
  if(tab==='schedule'){
- const schedule=[['07:00','Coleta do painel de afiliados'],['07:05','Seleção de produtos'],['07:10','Artes e legendas'],['07:15','Publicação no site'],['07:30','Feed · 1 a 6'],['08:00','Stories · 1 a 6'],['14:00','Feed · 7 a 12'],['15:00','Stories · 7 a 12'],['15:15','Relatório']]
+ const schedule=[['07:00','Coleta do painel de afiliados'],['07:05','Seleção de produtos'],['07:10','Artes e legendas'],['07:15','Publicação no site'],['07:30','Feed · 1 a 6'],['08:00','Stories · 1 a 6'],['10:35','Shopee · site'],['11:50','SHEIN · site e Instagram'],['14:00','Feed · 7 a 12'],['15:00','Stories · 7 a 12'],['15:15','Relatório']]
  content=panel('Rotina diária','<p>Horários previstos em Brasília. Em Mato Grosso, uma hora antes. Consulte o histórico para confirmar as execuções.</p>'+schedule.map(([t,n],j)=>'<div class="row schedule"><span><strong>'+t+'</strong>'+n+'</span><span class="sub">'+(j===0||j===8?'Agendado':j===1&&s.mode==='manual'?'Escolha manual':s.mode==='manual'&&j>=4&&!s.social?'Pausado':j>=3&&s.mode!=='auto'&&!s.approved||j===2&&s.mode==='manual'&&!s.approved?'Aguarda liberação':'Agendado')+'</span></div>').join(''))
  }else if(tab==='log'){
  content=panel('Atividade do painel',s.events.map(x=>'<div class="schedule">'+when(x.at)+' · '+esc(x.event)+'</div>').join('')||'<p>Nenhuma alteração registrada.</p>')+panel('Execução local · '+date(s.day),'<div class="log">'+esc(s.record||'Ainda sem registros.')+'</div>')
@@ -88,7 +88,24 @@ function render(){
  if(s.approved&&!s.locked)controls+=btn('publish','Publicar site agora')
  controls+='</div><p>Libere antes de 07h15 para a publicação agendada. Após esse horário use “Publicar site agora”. Redes sociais seguem os horários restantes, sem repetir publicações. Mudar de modo cancela a aprovação.</p>'
  }
- content=panel(pick?'Coleta de hoje':review?'Seleção do dia':'Vitrine · '+date(s.live.data),controls+'<div class="tools"><input type="search" id="search" aria-label="Buscar produto" placeholder="Buscar produto ou número"><select id="category" aria-label="Categoria"><option value="">Todas as categorias</option>'+[...new Set(list.map(o=>o.categoria))].sort().map(c=>'<option>'+esc(c)+'</option>').join('')+'</select></div><div id="rows"></div>')
+ content=panel(pick?'Coleta de hoje':review?'Seleção do Mercado Livre':'Mercado Livre · '+date(s.live.data),controls+'<div class="tools"><input type="search" id="search" aria-label="Buscar produto" placeholder="Buscar produto ou número"><select id="category" aria-label="Categoria"><option value="">Todas as categorias</option>'+[...new Set(list.map(o=>o.categoria))].sort().map(c=>'<option>'+esc(c)+'</option>').join('')+'</select></div><div id="rows"></div>')
+ }
+ if((tab==='live'||tab==='batch')&&Array.isArray(s.stores)){
+  const stores=s.stores.map(o=>{
+   const name=o.key==='shein'?'SHEIN':'Shopee'
+   const status=o.count?o.count+' ofertas no lote de hoje':o.error?'Falha ao ler a coleta':!o.ready?'Aguardando coleta':s.mode==='auto'?'Seleção pronta para validação':o.approved?'Liberada para o site'+(o.social?' e Instagram':''):'Aguardando aprovação'
+   const rows=o.items.map(t=>'<li>'+esc(t)+'</li>').join('')
+   let controls=''
+   if(s.mode!=='auto'&&o.ready){
+    if(o.approved)controls=btn('stop-'+o.key,'Suspender próximos envios da '+name)
+    else{
+     if(!o.count)controls=btn('allow-'+o.key,'Aprovar site')
+     if(o.key==='shein')controls+=btn('social-shein',o.count?'Aprovar Instagram':'Aprovar site e Instagram')
+    }
+   }
+   return '<div class="schedule"><strong>'+name+'</strong> · '+status+(rows?'<details><summary>Conferir seleção</summary><ol>'+rows+'</ol></details>':'')+controls+'</div>'
+  }).join('')
+  content=panel('Publicação por loja',stores+'<p>As aprovações valem para a seleção de hoje, nos próximos horários. A revisão do Mercado Livre fica abaixo.</p>')+content
  }
  $('view').innerHTML=content
  if($('rows')){ $('search').oninput=rows;$('category').onchange=rows;rows() }
@@ -112,6 +129,11 @@ document.addEventListener('click',e=>{
  if(action==='draft')return api({op:'draft',ids})
  if(dirty)return alert('Salve a seleção em Escolher produtos antes de continuar.')
  if(action==='exit')return api({op:'exit'})
+ if(/^(allow|stop|social)-(shein|shopee)$/.test(action)){
+  const [kind,shop]=action.split('-')
+  if(confirm(el.textContent+' · '+shop.toUpperCase()+' · '+date(state.day)+'?'))return api({op:kind==='stop'?'storeRevoke':'storeApprove',shop,social:kind==='social'})
+  return
+ }
  if(action==='refresh')return api()
  if(mode&&mode!==state.mode&&confirm('Ativar '+labels[mode][0]+'? '+labels[mode][1]+' A mudança vale para as próximas etapas e cancela aprovações anteriores.'))return api({op:'mode',mode})
  const msg={prepare:'Liberar as '+ids.length+' ofertas salvas para o site'+($('social')?.checked?' e as redes sociais':' apenas')+'? A rotina poderá publicar nos próximos horários.',approve:'Autorizar este lote para o site e as redes nos próximos horários?',revoke:'Suspender os próximos envios deste lote? Ações já iniciadas não serão desfeitas.',publish:'Enviar este lote agora para o site oficial pelo GitHub? Isso substituirá a vitrine anterior e iniciará a implantação na Cloudflare.'}

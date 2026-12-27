@@ -69,10 +69,11 @@ export async function onRequest({request:r,env}){
   const row=await sql('SELECT doc,seen,jid,deadline,done,result FROM hub WHERE id=1').first()
   return json({...JSON.parse(row.doc),seen:row.seen,online:now-row.seen<35000,pending:row.deadline>now&&row.done!==row.jid,done:row.done,result:row.result})
  }
- if(!['mode','draft','prepare','approve','publish','revoke'].includes(a.op)||!(/^[0-9a-f]{64}$/.test(a.version)))return fail(400,'Ação inválida')
+ if(!['mode','draft','prepare','approve','publish','revoke','storeApprove','storeRevoke'].includes(a.op)||!(/^[0-9a-f]{64}$/.test(a.version)))return fail(400,'Ação inválida')
  if(a.op==='mode'&&!['auto','semi','manual'].includes(a.mode))return fail(400,'Modo inválido')
  if(a.op==='draft'&&(!Array.isArray(a.ids)||a.ids.length>12||!a.ids.every(id=>/^MLBU?\d+$/.test(id))))return fail(400,'Seleção inválida')
- const id=random(),job=JSON.stringify({op:a.op,version:a.version,mode:a.mode,ids:a.ids,social:a.social===true})
+ if(['storeApprove','storeRevoke'].includes(a.op)&&!['shopee','shein'].includes(a.shop))return fail(400,'Loja inválida')
+ const id=random(),job=JSON.stringify({op:a.op,shop:a.shop,version:a.version,mode:a.mode,ids:a.ids,social:a.social===true})
  const result=await sql('UPDATE hub SET job=?,jid=?,deadline=? WHERE id=1 AND version=? AND seen>? AND (job IS NULL OR deadline<?) RETURNING jid',job,id,now+60000,a.version,now-35000,now).first()
  return result?json({id},202):fail(409,'Atualize o painel. Confira se o computador está conectado e se há outra operação em curso.')
  }catch{return fail(503,'Serviço indisponível. Tente novamente em instantes.')}
