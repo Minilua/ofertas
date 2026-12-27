@@ -81,7 +81,9 @@ if (!exemplo && shopee?.data === data) {
 }
 // Edição pontual vinculada ao catálogo do mesmo dia, somente na vitrine.
 const shein = lerJson(path.join(DADOS, 'shein.json'), null);
-if (!exemplo && shein?.data === data && vitrine.length === 18) {
+if (!exemplo && shein?.data === data && shein.ofertas?.length === 6 &&
+    ofertas.length > 0 && ofertas.length <= 12 &&
+    shopee?.data === data && shopee.ofertas?.length === 6) {
   for (const { foto, ...item } of shein.ofertas) {
     if (!/^SHEIN\d+S\d+$/.test(item.id) || !/^https:\/\/onelink\.shein\.com\/[\w-]+\/[\w-]+\?ismg_ol=[\w%.-]+$/.test(item.linkAfiliado)) {
       throw new Error('Oferta SHEIN inválida');
